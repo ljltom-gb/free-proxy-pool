@@ -1,0 +1,71 @@
+# ============================================================
+# free-proxy 配置文件
+# 修改后无需重启即可在下次定时刷新生效
+# ============================================================
+
+# 抓取设置
+scraper:
+  # 单源抓取超时（秒）
+  timeout: 15
+  # 单源最大重试次数
+  retries: 2
+  # 是否启用各数据源（启用越多 = 拿到的代理越多 = 抓取耗时越长）
+  sources:
+    proxyscrape: true
+    geonode: true
+    proxy_list_download: true
+    speedx_github: true
+    monosans_github: true
+    clarketm_github: true
+    free_proxy_list: true
+    openproxy_space: true
+
+# 测速设置
+tester:
+  # 测速目标（建议海外站点，更能反映真实可用性）
+  test_urls:
+    - http://www.google.com/generate_204
+    - http://cp.cloudflare.com/generate_204
+    - http://httpbin.org/ip
+  # 单次测速超时（秒），超过即判定为失败
+  timeout: 8
+  # 最大可接受延迟（毫秒），超过即过滤
+  max_latency_ms: 3000
+  # 并发线程数（提升 = 测速更快，但占用更多带宽/CPU）
+  workers: 200
+  # 每个代理对每个 URL 测试一次，全部失败视为不可用
+  fail_fast: true
+
+# 导出设置
+exporter:
+  # 输出目录（相对于项目根）
+  output_dir: output
+  # 同时导出哪些格式
+  formats:
+    plain: true        # output/proxies.txt          —— 纯文本 host:port
+    clash: true        # output/clash.yaml           —— Clash / Stash / Mihomo
+    v2rayn: true       # output/v2rayn.txt (base64)  —— V2rayN / NekoBox 订阅
+    surge: true        # output/surge.conf           —— Surge / Shadowrocket
+    json: true         # output/proxies.json         —— 元数据完整版
+  # 最多导出多少条（按延迟从低到高，0 表示全部）
+  max_export: 0
+
+# 本地订阅服务
+server:
+  enabled: true
+  host: 0.0.0.0
+  port: 8765
+
+# 定时调度
+scheduler:
+  # 是否以守护进程持续运行
+  enabled: true
+  # 刷新间隔（秒），默认 30 分钟
+  interval: 1800
+  # 启动时是否立即跑一次
+  run_on_start: true
+
+# 日志
+logging:
+  level: INFO        # DEBUG / INFO / WARNING / ERROR
+  file: logs/proxy.log
